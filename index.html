@@ -513,10 +513,10 @@ const mjView = () => {
   const fold = (id, t, sm, body) => `<details class="acc" id="acc-mj${id}"><summary>${t} <small>${sm}</small></summary><div class="accb">${body}</div></details>`;
   return `<div class="band" style="background:#0F766E"><h2>마운자로</h2><p>산 내역 · 배송 · 처방전</p></div>
    <div class="info">${MJ.buy_sum.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>
-   ${MJ.buy.map((x, i) => `<div class="card"><div class="row"><b class="no" style="background:#0F766E">${i + 1}</b><div class="nm">${esc(x.n)}<span class="tg">${esc(x.tag)}</span></div></div><div class="intro">${esc(x.shop)}</div>
+   ${MJ.buy.map((x, i) => `<details class="acc" id="acc-mjb${i + 1}"><summary>${esc(x.n)} <small>${esc(x.tag)}</small></summary><div class="accb"><div class="intro">${esc(x.shop)}</div>
      <div class="sp">${x.rows.map(([k, v]) => `<div><b style="width:62px;white-space:nowrap">${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>
      ${x.track ? `<div class="cn cpy"><b>운송장</b><span>${esc(x.track)}</span><button type="button" data-copy="${esc(x.track)}">복사</button></div>` : ""}
-     ${x.img.map(([k, u]) => shot([x.n + " " + k, u])).join("")}</div>`).join("")}
+     ${x.img.map(([k, u]) => shot([x.n + " " + k, u])).join("")}</div></details>`).join("")}
    ${shot(MJ.buy_list)}
    <p class="note">${esc(MJ.buy_note)}</p>
    <h3 class="mjh">이제 할 일</h3>
