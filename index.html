@@ -250,6 +250,8 @@ const GD = {"food": {"sum": [["앱", "알리페이 안의 淘宝闪购 (타오�
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let fav = {};
 try { fav = JSON.parse(localStorage.getItem("sh-fav") || "{}") || {}; } catch (e) { fav = {}; }
+const FAV0 = ["R1-绿皮火车茶礼(上海世茂店)"]; // 어느 폰에서 열어도 기본으로 찜에 들어 있는 것
+FAV0.forEach(id => { if (fav[id] === undefined) fav[id] = true; });
 const saveFav = () => { try { localStorage.setItem("sh-fav", JSON.stringify(fav)); } catch (e) {} };
 let filt = "all";
 try { filt = localStorage.getItem("sh-filt") || "all"; } catch (e) {}
@@ -772,7 +774,7 @@ window.addEventListener("scroll", () => { const m = document.querySelector(".map
 
 app.addEventListener("click", async e => {
   const s = e.target.closest(".star");
-  if (s) { const id = s.dataset.id; fav[id] = !fav[id]; if (!fav[id]) delete fav[id]; saveFav();
+  if (s) { const id = s.dataset.id; fav[id] = !fav[id]; if (!fav[id] && !FAV0.includes(id)) delete fav[id]; saveFav();
     s.setAttribute("aria-pressed", String(!!fav[id])); return; }
   const sf = e.target.closest("[data-spf]");
   if (sf) { spf = sf.dataset.spf; try { localStorage.setItem("sh-spf", spf); } catch (er) {} const y = window.scrollY; render(); window.scrollTo(0, y); return; }
