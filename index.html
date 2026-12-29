@@ -451,7 +451,7 @@ const ppUrl = () => "https://papago.naver.com/?sk=ko&tk=zh-CN" + (cq.trim() ? "&
 const QK = ["어디", "얼마", "화장실", "주문", "안 매운", "계산", "포장", "사진", "환불", "택시", "분실", "아파"];
 let cq = "";
 const cnBody = () => {
-  if (!nz(cq)) return `<div class="chips">${PH.map((g, i) => `<a href="#cn" data-jump="cg${i}">${esc(g.cat)}</a>`).join("")}</div>` +
+  if (!nz(cq)) return PH.flatMap(g => g.items).filter(x => x[1].includes("分几次付款")).slice(0, 1).map(pcard).join("") + `<div class="chips">${PH.map((g, i) => `<a href="#cn" data-jump="cg${i}">${esc(g.cat)}</a>`).join("")}</div>` +
     PH.map((g, i) => `<h3 class="cgh" id="cg${i}">${esc(g.cat)}</h3>` + g.items.map(pcard).join("")).join("");
   const a = search(cq);
   return a.length ? `<p class="hint">${a.length}개 찾음 · 누르면 크게 보임</p>` + a.map(pcard).join("")
